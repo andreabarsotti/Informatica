@@ -60,6 +60,7 @@ bool letturaFile(const char* nomeFile = "dati/rurale_estratto.csv", bool orienta
         getline(inputlinea, campo, ',');
         double w = stod(campo);
         G[u].push_back(make_pair(v, w));
+        M++;
         if(!orientato){
             G[v].push_back(make_pair(u, w));
         }
