@@ -2,22 +2,59 @@
 Andrea Barsotti, matricola 690223
 
 ## Scopo del progetto
-Il progetto consiste nella produzione di un metodo per studiare e semplificare reti di resistenze, trovando anche resistenze equivalenti: le cose essenziali da fare sono saper leggere una rete di resistenze, saperla semplificare in due strategie (semplificazione combinatoria da un grafo e semplifciazione numerica dalla risoluzione del sistema lineare associato) e confrontare le due strategie studiandone anche il costo.
+Il progetto consiste nella produzione di un metodo per studiare e semplificare reti di resistenze unendo C++ e Python.
+
+Le attività da svolgere sono:
+### 1. Calcolo di resistenze equivalenti
+Da fare in Python, poi da verificare su alcuni circuiti.
+### 2. Semplificazione elettrica
+Capire quali rami/maglie di una rete possono essere eliminati senza cambiare la resistenza equivalente finale. Linguaggio a scelta.
+### 3. Semplificazione combinatoria
+In C++, eliminazione di foglie. Da paragonare (costi e tempi) due strategie: scansioni ripetute e aggiornamento costante dei gradi.
+### 4. Confronto A/B + orientamento/rappresentazione
+<figure>
+  <img src="images/Strategie.png" alt="Strategie" style="width:50%">
+  <figcaption>Strategie proposte per lo studio delle reti di resistenze.</figcaption>
+</figure>
+Implementare queste due strategie e verificare che producano gli stessi risultati. Orientare il grafo ridotto nel verso delle correnti e verificarne la validità.
+
+### 5. Esperimento sul ponte di Wheatstone
+
+### 6. Generazione pseudo-casuale di reti
+Aggiungere a una rete data alcuni archi.
 
 ## Uso dell'AI
 Essendo consentito, mi sono fatto affiancare da un progetto Perplexity. Come file di contesto/fonte ho assegnato il pdf del progetto, mentre come istruzioni una variante dell'AI_tutor.md proposto in classe e visibile nel repo. Dove utile, includerò anche le conversazioni con l'AI.
 
 ## Prima idea di implementazione 
-La mia prima idea di implementazione consiste nel dividere il progetto in quattro codici.
+La mia prima idea di implementazione consiste nel dividere il progetto nei seguenti codici.
 
-### LetturaGrafo.cpp
-Piccolo codice C++ staccato dal resto che sia in grado di leggere le reti nel formato .csv proposto, in modo da poterlo includere in altri codici snellendo il progetto. Da capire ancora se deve essere un .cpp o un .hpp
+### ResistenzeEquivalenti.ipynb
+Codice Python che data una rete di resistenze fornisce la resistenza equivalente (per le attività 1 e 2).
 
-### StudioGrafo.cpp
-Codice C++ che implementa la lettura del grafo e effettua la semplificazione combinatoria richiesta.
+### SemplificazioneElettrica.ipynb 
+Codice Python che controlla quali rami/maglie possono essere tolti senza modificare la resistenza equivalente (riutilizza anche il codice precedente ResistenzeEquivalenti.ipynb), per l'attività 2. Scelto Python proprio per la possibilità di riutilizzare il codice precedente.
 
-### SistemaLineare.py
-Codice Python (probabilmente inserito in un Notebook Jupyter) che risolve sistemi lineari, sfruttabile in entrambe le strategie proposte.
+### LetturaGrafo.hpp
+Piccolo codice header C++ che sia in grado di leggere le reti nel formato .csv proposto, in modo da poterlo includere in altri codici snellendo il progetto.
 
-### Visualizzatore.py
-Codice Python (probabilmente inserito in un Notebook Jupyter) che visualizza gli esiti degli studi.
+### SemplificazioneCombinatoria.cpp
+Codice C++ che implementa la lettura del grafo e effettua la semplificazione combinatoria richiesta (attività 3).
+
+### SistemaLineare.ipynb
+Codice Python che risolve sistemi lineari, riutilizza i codici precedenti (attività 4).
+
+### Visualizzatore.ipynb
+Codice Python che visualizza gli esiti degli studi dell'attività 4.
+
+### Orientamento.cpp
+File C++ che, una volta risolto il sistema, orienta il grafo nel verso delle correnti (attività 4)
+
+### Wheatstone.ipynb 
+Codice Python che effettua l'esperimento di Wheatstone (attività 5). Scelto Python proprio per la possibilità di riutilizzare il codice precedente.
+
+### RetiPseudoCasuali.cpp
+Codice C++ che aggiunge a una rete data degli archi pseudocasuali (attività 6). Scelto C++ per la possibilità di riutilizzare l'header precedente.
+
+### Osservazioni
+Mancano ancora da definire alcune parti dell'attività 4
