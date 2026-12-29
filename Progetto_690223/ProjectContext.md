@@ -1,7 +1,10 @@
 # Documento di Progetto 690223
 Andrea Barsotti, matricola 690223
 
-## Scopo del progetto
+<details>
+
+<summary> <b><u> <font size="+2"> Scopo del progetto </font> </u> </b> </summary>
+
 Il progetto consiste nella produzione di un metodo per studiare e semplificare reti di resistenze unendo C++ e Python.
 
 Le attività da svolgere sono:
@@ -25,8 +28,15 @@ Aggiungere a una rete data alcuni archi.
 
 ## Uso dell'AI
 Essendo consentito, mi sono fatto affiancare da un progetto Perplexity. Come file di contesto/fonte ho assegnato il pdf del progetto, mentre come istruzioni una variante dell'AI_tutor.md proposto in classe e visibile nel repo. Dove utile, includerò anche le conversazioni con l'AI.
+</details>
+<br>
+<br>
 
-## Prima idea di implementazione 
+# Svolgimento
+
+<details>
+
+<summary> <b><u> <font size="+1"> Prima idea di implementazione </font> </u> </b> </summary>
 La mia prima idea di implementazione consiste nel dividere il progetto nei seguenti codici.
 
 ### ResistenzeEquivalenti.ipynb
@@ -58,3 +68,8 @@ Codice C++ che aggiunge a una rete data degli archi pseudocasuali (attività 6).
 
 ### Osservazioni
 Mancano ancora da definire alcune parti dell'attività 4
+
+</details>
+
+## Sviluppo cronologico, analisi e osservazioni
+
