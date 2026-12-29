@@ -21,7 +21,7 @@ int M; // #archi
 
 void pushing(string x){ //if the node x is not in the map, appends it to everything useful (map, vector, graph)
     if (id.count(x) == 0){ //checks if the node is or isn't already there
-            id[x] = N++;
+            id[x] = N++; //here, id[x] assumes N and then N gets incremented
             vettore.push_back(x);
             G.emplace_back(); //adds an empty element to the end of the graph
         }

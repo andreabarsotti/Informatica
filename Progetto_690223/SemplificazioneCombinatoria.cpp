@@ -20,19 +20,28 @@ int M; // #archi
 */
 
 // --- VISITE GRAFO E SEMPLIFICAZIONE --------------------------------------------
-void identificaFoglia(){ //trova foglie
-
+void eliminaFoglia(int index){ //se le foglie non sono terminali vengono eliminate
+    G.erase(G.begin() + index);
+    cout << "Foglia " << vettore[index] << " eliminata" << endl;
 }
 
-void eliminaFoglia(){ //se le foglie non sono terminali vengono eliminate
+void identificaFoglia(){ //trova foglie
+    for (int index=0; index < G.size(); index++){
+        if (G[index].size() == 1 || (G[index].size()==3 && (G[index][0].first == index || G[index][1].first == index || G[index][2].first == index))){ 
+            /*il nodo a cui è associata la lista in posizione index è una foglia 
+            (un solo arco o quello+un cappio, che essendo un grafo non orientato vale due*/
 
+            //aggiungere corpo per capire se la foglia (non) è terminale e nel caso eliminarla
+            eliminaFoglia(index);
+        }
+    }
 }
 
 // --- MAIN ----------------------------------------------------------------------
 int main(){
 
     letturaFile("dati/rurale_estratto.csv"); //funzione dichiarata in LetturaGrafo.hpp
-    
+    identificaFoglia();
 
     return 0;
 }

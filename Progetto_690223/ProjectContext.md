@@ -43,13 +43,13 @@ La mia prima idea di implementazione consiste nel dividere il progetto nei segue
 Codice Python che data una rete di resistenze fornisce la resistenza equivalente (per le attività 1 e 2).
 
 ### SemplificazioneElettrica.ipynb 
-Codice Python che controlla quali rami/maglie possono essere tolti senza modificare la resistenza equivalente (riutilizza anche il codice precedente ResistenzeEquivalenti.ipynb), per l'attività 2. Scelto Python proprio per la possibilità di riutilizzare il codice precedente.
+Codice Python che controlla quali rami/maglie possono essere tolti senza modificare la resistenza equivalente (riutilizza anche il codice precedente `ResistenzeEquivalenti.ipynb`), per l'attività 2. Scelto Python proprio per la possibilità di riutilizzare il codice precedente.
 
 ### LetturaGrafo.hpp
 Piccolo codice header C++ che sia in grado di leggere le reti nel formato .csv proposto, in modo da poterlo includere in altri codici snellendo il progetto.
 
 ### SemplificazioneCombinatoria.cpp
-Codice C++ che implementa la lettura del grafo e effettua la semplificazione combinatoria richiesta (attività 3).
+Codice C++ che implementa la lettura del grafo ed effettua la semplificazione combinatoria richiesta (attività 3).
 
 ### SistemaLineare.ipynb
 Codice Python che risolve sistemi lineari, riutilizza i codici precedenti (attività 4).
@@ -73,3 +73,5 @@ Mancano ancora da definire alcune parti dell'attività 4
 
 ## Sviluppo cronologico, analisi e osservazioni
 
+Per il file `LetturaGrafo.hpp`, ho preso il codice scritto a lezione. Dopo aver capito come viene effettivamente implementato un grafo, ho notato che non ci sono controlli che evitano, in un grafo non orientato, di inserire due volte un arco riflessivo (u-u). E' un caso limite, ma inizialmente ho lasciato il codice invariato. <br>
+Mi sono quindi messo a lavorare al codice `SemplificazioneCombinatoria.cpp`: una foglia è un nodo u per cui G[u] (che contiene coppie (v,peso arco u-v)) contiene soltanto una coppia nodo-peso (o gli archi riflessivi).
