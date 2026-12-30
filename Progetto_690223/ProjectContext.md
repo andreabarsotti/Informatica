@@ -71,7 +71,41 @@ Mancano ancora da definire alcune parti dell'attività 4
 
 </details>
 
-## Sviluppo cronologico, analisi e osservazioni
+<details>
 
-Per il file `LetturaGrafo.hpp`, ho preso il codice scritto a lezione. Dopo aver capito come viene effettivamente implementato un grafo, ho notato che non ci sono controlli che evitano, in un grafo non orientato, di inserire due volte un arco riflessivo (u-u). E' un caso limite, ma inizialmente ho lasciato il codice invariato. <br>
-Mi sono quindi messo a lavorare al codice `SemplificazioneCombinatoria.cpp`: una foglia è un nodo u per cui G[u] (che contiene coppie (v,peso arco u-v)) contiene soltanto una coppia nodo-peso (o gli archi riflessivi).
+<summary> <b><u> <font size="+1"> Sviluppo cronologico del codice </font> </u> </b> </summary>
+
+Per il file `LetturaGrafo.hpp`, ho sostanzialmente preso il codice scritto a lezione. Dopo aver capito come viene effettivamente implementato un grafo, ho notato che non ci sono controlli che evitano, in un grafo non orientato, di inserire due volte un arco riflessivo (u-u). E' un caso limite, ma inizialmente ho lasciato il codice invariato. Ho aggiunto una funzione che stampa la lista di adiacenza, in modo da controllare che il grafo sia stato implementato correttamente. <br>
+Mi sono quindi messo a lavorare al codice `SemplificazioneCombinatoria.cpp`: una foglia è un nodo u per cui G[u] (che contiene coppie (v,peso arco u-v)) contiene soltanto una coppia nodo-peso (o gli archi riflessivi). Prima di procedere alla semplificazione, però, bisogna capire come scegliere i nodi terminali. <br>
+Per farlo ho deciso di creare due vettori: un vettore di valori booleani che identifica alcuni nodi come terminali (connessi a terra o a potenziale fissato rispetto alla terra), e un secondo vettore di double che assumerà i valori dei potenziali ai vari nodi (banale per terminali). Ho inserito l'assegnazione di questi vettori in una nuova funzione dentro `LetturaGrafo.hpp`. Per cominciare e poter controllare il corretto funzionamento del codice ho assegnato al primo nodo inserito un valore fissato di 5V, e all'ultimo 0V.
+</details>
+
+## Versione finale - linee guida, analisi, commenti
+
+<details> 
+<summary> <u> <font size="+1"> C++ </font> </u>  </summary>
+
+<br>
+
+#### LetturaGrafo.hpp
+* <b>Input.</b> Niente. La funzione `letturaFile` che contiene richiede un nome del file CSV organizzato nella maniera proposta nell'assegnamento: prima riga con descrizione, altre righe con `x1:y1:z1,x2:y2:z2,peso`
+* <b>Output.</b> Niente. La funzione `letturaFile` che contiene produce tre oggetti per rappresentare un grafo in C++: G, vettore di vettori di coppie int,double (ogni elemento di G è la lista di adiacenza, fatta da coppie nodo-peso dell'arco); vettore, un vettore di stringhe che contiene i nomi dei nodi; id, una unordered map che associa l'indice al nome dei nodi. La funzione `stampaGrafo` usa gli oggetti creati per stampare uno schema del grafo.
+* <b>Condizioni da verificare.</b> 
+* <b>Strutture dati e costo atteso.</b> 
+* <b>Test.</b> 
+
+#### SemplificazioneCombinatoria.cpp
+* <b>Input.</b> nome di un file CSV organizzato nella maniera proposta nell'assegnamento: prima riga con descrizione, altre righe con `x1:y1:z1,x2:y2:z2,peso`
+* <b>Output.</b> 
+* <b>Condizioni da verificare.</b> 
+* <b>Strutture dati e costo atteso.</b> 
+* <b>Test.</b> 
+
+#### template
+* <b>Input.</b> 
+* <b>Output.</b> 
+* <b>Condizioni da verificare.</b> 
+* <b>Strutture dati e costo atteso.</b> 
+* <b>Test.</b> 
+
+</details>

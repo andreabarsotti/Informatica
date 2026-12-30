@@ -10,9 +10,17 @@ using namespace std;
 
 // --- VARIABILI GLOBALI ---------------------------------------------------------
 using GrafoPesato = vector<vector<pair<int, double>>>; 
-GrafoPesato G;
+GrafoPesato G; /* contiene le liste di adiacenza: per ogni nodo contiene un vettore che ha coppie secondo_nodo-peso_arco. 
+Il secondo nodo è rappresentato da un intero, quindi è l'indice a cui corrisponde il nodo dentro vettore */
+
 vector<string> vettore; //vector of strings: for every index (id), we have a string (node)!
+
 unordered_map<string, int> id; //associates for every string an index (inverse of the vector)
+
+vector<bool> terminali; //vettore che mantiene l'informazione sulla terminalità dei nodi
+
+vector<double> potenziali; //vettore che mantiene il potenziale a cui si trovano i nodi
+
 int N; // #nodes
 int M; // #archi
 
@@ -23,6 +31,8 @@ void pushing(string x){ //if the node x is not in the map, appends it to everyth
     if (id.count(x) == 0){ //checks if the node is or isn't already there
             id[x] = N++; //here, id[x] assumes N and then N gets incremented
             vettore.push_back(x);
+            terminali.push_back(false);
+            potenziali.push_back(0);
             G.emplace_back(); //adds an empty element to the end of the graph
         }
 }
@@ -46,8 +56,8 @@ bool letturaFile(const char* nomeFile, bool orientato = false){
 
         //first element of a line (node1)
         getline(inputlinea, campo, ',');
-        pushing(campo);
-        u = id[campo];
+        pushing(campo); //aggiungi il nodo campo al vettore
+        u = id[campo]; //dentro u metti l'indice che corrisponde al nodo campo, sia per G che per vettore
 
         //second element of a line (node2)
         getline(inputlinea, campo, ',');
@@ -62,9 +72,32 @@ bool letturaFile(const char* nomeFile, bool orientato = false){
         if(!orientato){
             G[v].push_back(make_pair(u, w));
         }
-
-        //cout << u << " -> " << v << ": " << w <<endl;
     }
 
     return true;
+}
+
+void assegnazioneTerminali(){
+    //assegnazione arbitraria per il momento
+    terminali[0] = true;
+    potenziali[0] = 5;
+    terminali.back() = true;
+    potenziali.back() = 0;
+}
+
+// --- STAMPA DEL GRAFO CREATO ---------------------------------------------------------
+void stampaGrafo(){
+    cout << endl << "-- Matrice di adiacenza --" << endl;
+    for (int index=0; index < G.size(); index++){
+        if (terminali[index]){
+            cout << endl << "Elemento terminale: " << vettore[index] << ", fissato a " << potenziali[index] << " V" << endl;
+        }
+        else{ 
+            cout << endl << "Elemento " << vettore[index] << endl; 
+        }
+        for (int i=0; i < G[index].size(); i++){
+            cout << vettore[index] << "-" << vettore[G[index][i].first] << ": " << G[index][i].second << " ohm" << endl;
+        }
+    }
+    cout << endl;
 }

@@ -20,9 +20,14 @@ int M; // #archi
 */
 
 // --- VISITE GRAFO E SEMPLIFICAZIONE --------------------------------------------
-void eliminaFoglia(int index){ //se le foglie non sono terminali vengono eliminate
-    G.erase(G.begin() + index);
+void eliminaFoglia(int &index){ //se le foglie non sono terminali vengono eliminate
     cout << "Foglia " << vettore[index] << " eliminata" << endl;
+    G.erase(G.begin() + index);
+    vettore.erase(vettore.begin() + index);
+    //id.erase(index);
+    terminali.erase(terminali.begin() + index);
+    potenziali.erase(potenziali.begin() + index);
+    index--; //eliminando un elemento, gli altri scorrono avanti: se non contrasti l'incremento del for scarti un elemento
 }
 
 void identificaFoglia(){ //trova foglie
@@ -30,18 +35,26 @@ void identificaFoglia(){ //trova foglie
         if (G[index].size() == 1 || (G[index].size()==3 && (G[index][0].first == index || G[index][1].first == index || G[index][2].first == index))){ 
             /*il nodo a cui è associata la lista in posizione index è una foglia 
             (un solo arco o quello+un cappio, che essendo un grafo non orientato vale due*/
-
-            //aggiungere corpo per capire se la foglia (non) è terminale e nel caso eliminarla
-            eliminaFoglia(index);
+            cout << "Foglia " << vettore[index] << ": lista di adiacenza di dimensione "<< G[index].size() << endl; 
+            if (!terminali[index]){
+                eliminaFoglia(index);
+            }
+        }
+        else{
+            cout << "Elemento (non foglia) " << vettore[index] << " trovato" << endl; 
         }
     }
 }
 
 // --- MAIN ----------------------------------------------------------------------
 int main(){
-
-    letturaFile("dati/rurale_estratto.csv"); //funzione dichiarata in LetturaGrafo.hpp
+    /*string fileName;
+    cout << "Inserire nome del file CSV (dati/nomefile.csv): ";
+    cin >> fileName;
+    letturaFile(fileName); //funzione dichiarata in LetturaGrafo.hpp*/
+    letturaFile("dati/rurale_estratto.csv");
+    assegnazioneTerminali();
+    stampaGrafo(); //funzione dichiarata in LetturaGrafo.hpp
     identificaFoglia();
-
     return 0;
 }
