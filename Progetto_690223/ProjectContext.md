@@ -13,7 +13,7 @@ Da fare in Python, poi da verificare su alcuni circuiti.
 ### 2. Semplificazione elettrica
 Capire quali rami/maglie di una rete possono essere eliminati senza cambiare la resistenza equivalente finale. Linguaggio a scelta.
 ### 3. Semplificazione combinatoria
-In C++, eliminazione di foglie. Da paragonare (costi e tempi) due strategie: scansioni ripetute e aggiornamento costante dei gradi.
+In C++, eliminazione di foglie, cicli non terminali e archi dove non passa corrente. Per le foglie paragonare (costi e tempi) due strategie: scansioni ripetute e aggiornamento costante dei gradi.
 ### 4. Confronto A/B + orientamento/rappresentazione
 <figure>
   <img src="images/Strategie.png" alt="Strategie" style="width:50%">
@@ -76,8 +76,10 @@ Mancano ancora da definire alcune parti dell'attività 4
 <summary> <b><u> <font size="+1"> Sviluppo cronologico del codice </font> </u> </b> </summary>
 
 Per il file `LetturaGrafo.hpp`, ho sostanzialmente preso il codice scritto a lezione. Dopo aver capito come viene effettivamente implementato un grafo, ho notato che non ci sono controlli che evitano, in un grafo non orientato, di inserire due volte un arco riflessivo (u-u). E' un caso limite, ma inizialmente ho lasciato il codice invariato. Ho aggiunto una funzione che stampa la lista di adiacenza, in modo da controllare che il grafo sia stato implementato correttamente. <br>
-Mi sono quindi messo a lavorare al codice `SemplificazioneCombinatoria.cpp`: una foglia è un nodo u per cui G[u] (che contiene coppie (v,peso arco u-v)) contiene soltanto una coppia nodo-peso (o gli archi riflessivi). Prima di procedere alla semplificazione, però, bisogna capire come scegliere i nodi terminali. <br>
-Per farlo ho deciso di creare due vettori: un vettore di valori booleani che identifica alcuni nodi come terminali (connessi a terra o a potenziale fissato rispetto alla terra), e un secondo vettore di double che assumerà i valori dei potenziali ai vari nodi (banale per terminali). Ho inserito l'assegnazione di questi vettori in una nuova funzione dentro `LetturaGrafo.hpp`. Per cominciare e poter controllare il corretto funzionamento del codice ho assegnato al primo nodo inserito un valore fissato di 5V, e all'ultimo 0V.
+Mi sono quindi messo a lavorare al codice `SemplificazioneCombinatoria.cpp`: devo eliminare tutte le parti "inutili" del grafo come foglie, maglie senza nodi terminali collegate al resto per un solo nodo, o archi dove non passa corrente. Una foglia è un nodo u per cui G[u] (che contiene coppie (v,peso arco u-v)) contiene soltanto una coppia nodo-peso (o gli archi riflessivi). Prima di procedere alla semplificazione, però, bisogna capire come scegliere i nodi terminali. <br>
+Per farlo ho deciso di creare due vettori: un vettore di valori booleani che identifica alcuni nodi come terminali (connessi a terra o a potenziale fissato rispetto alla terra), e un secondo vettore di double che assumerà i valori dei potenziali ai vari nodi (banale per terminali). Ho inserito l'assegnazione di questi vettori in una nuova funzione dentro `LetturaGrafo.hpp`. Per cominciare a poter controllare il corretto funzionamento del codice ho assegnato al primo nodo inserito un valore fissato di 5V, e all'ultimo 0V. <br>
+Sono partito con l'eliminazione delle foglie: dopo aver creato le funzioni necessarie a identificare ed eliminare una foglia, le ho implementate nelle due strategie richieste (scansioni ripetute o aggiornamento dei gradi). <br>
+Per l'identificazione dei cicli ho usato una dfs. 
 </details>
 
 ## Versione finale - linee guida, analisi, commenti

@@ -10,6 +10,7 @@ using namespace std;
 
 // --- VARIABILI GLOBALI ---------------------------------------------------------
 using GrafoPesato = vector<vector<pair<int, double>>>; 
+
 GrafoPesato G; /* contiene le liste di adiacenza: per ogni nodo contiene un vettore che ha coppie secondo_nodo-peso_arco. 
 Il secondo nodo è rappresentato da un intero, quindi è l'indice a cui corrisponde il nodo dentro vettore */
 
@@ -99,5 +100,5 @@ void stampaGrafo(){
             cout << vettore[index] << "-" << vettore[G[index][i].first] << ": " << G[index][i].second << " ohm" << endl;
         }
     }
-    cout << endl;
+    cout << "-----------------------------------" << endl;
 }
