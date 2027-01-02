@@ -102,3 +102,19 @@ void stampaGrafo(){
     }
     cout << "-----------------------------------" << endl;
 }
+
+void stampaGrafo(GrafoPesato H, vector<string> vec, unordered_map<string, int> um, vector<bool> term, vector<double> pot){
+    cout << endl << "-- Matrice di adiacenza --" << endl;
+    for (int index=0; index < H.size(); index++){
+        if (term[index]){
+            cout << endl << "Elemento terminale: " << vec[index] << ", fissato a " << pot[index] << " V" << endl;
+        }
+        else{ 
+            cout << endl << "Elemento " << vec[index] << endl; 
+        }
+        for (int i=0; i < H[index].size(); i++){
+            cout << vec[index] << "-" << vec[H[index][i].first] << ": " << H[index][i].second << " ohm" << endl;
+        }
+    }
+    cout << "-----------------------------------" << endl;
+}

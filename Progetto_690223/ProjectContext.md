@@ -78,8 +78,9 @@ Mancano ancora da definire alcune parti dell'attività 4
 Per il file `LetturaGrafo.hpp`, ho sostanzialmente preso il codice scritto a lezione. Dopo aver capito come viene effettivamente implementato un grafo, ho notato che non ci sono controlli che evitano, in un grafo non orientato, di inserire due volte un arco riflessivo (u-u). E' un caso limite, ma inizialmente ho lasciato il codice invariato. Ho aggiunto una funzione che stampa la lista di adiacenza, in modo da controllare che il grafo sia stato implementato correttamente. <br>
 Mi sono quindi messo a lavorare al codice `SemplificazioneCombinatoria.cpp`: devo eliminare tutte le parti "inutili" del grafo come foglie, maglie senza nodi terminali collegate al resto per un solo nodo, o archi dove non passa corrente. Una foglia è un nodo u per cui G[u] (che contiene coppie (v,peso arco u-v)) contiene soltanto una coppia nodo-peso (o gli archi riflessivi). Prima di procedere alla semplificazione, però, bisogna capire come scegliere i nodi terminali. <br>
 Per farlo ho deciso di creare due vettori: un vettore di valori booleani che identifica alcuni nodi come terminali (connessi a terra o a potenziale fissato rispetto alla terra), e un secondo vettore di double che assumerà i valori dei potenziali ai vari nodi (banale per terminali). Ho inserito l'assegnazione di questi vettori in una nuova funzione dentro `LetturaGrafo.hpp`. Per cominciare a poter controllare il corretto funzionamento del codice ho assegnato al primo nodo inserito un valore fissato di 5V, e all'ultimo 0V. <br>
-Sono partito con l'eliminazione delle foglie: dopo aver creato le funzioni necessarie a identificare ed eliminare una foglia, le ho implementate nelle due strategie richieste (scansioni ripetute o aggiornamento dei gradi). <br>
-Per l'identificazione dei cicli ho usato una dfs. 
+Sono partito con l'eliminazione delle foglie, mentre per l'identificazione dei cicli ho usato una dfs. <br>
+Ho deciso di suddividere il codice nuovamenente: `SemplificazioneCombinatoria.cpp` contiene solo l'eliminazione delle foglie per scansioni ripetute, e in più tratta le altre condizioni semplificabili (come detto prima). `SemplificazioneFoglie.cpp`, invece, implementa soltanto le due strategie per le foglie e paragona tempi e costi delle due versioni. <br>
+Ho aggiunto una forma di overloading alla funzione <i>stampaGrafo</i> di `LetturaGrafo.hpp`: se non vengono specificati parametri stampa il grafo globale, altrimenti stampa cosa viene passato.
 </details>
 
 ## Versione finale - linee guida, analisi, commenti
@@ -91,17 +92,24 @@ Per l'identificazione dei cicli ho usato una dfs.
 
 #### LetturaGrafo.hpp
 * <b>Input.</b> Niente. La funzione `letturaFile` che contiene richiede un nome del file CSV organizzato nella maniera proposta nell'assegnamento: prima riga con descrizione, altre righe con `x1:y1:z1,x2:y2:z2,peso`
-* <b>Output.</b> Niente. La funzione `letturaFile` che contiene produce tre oggetti per rappresentare un grafo in C++: G, vettore di vettori di coppie int,double (ogni elemento di G è la lista di adiacenza, fatta da coppie nodo-peso dell'arco); vettore, un vettore di stringhe che contiene i nomi dei nodi; id, una unordered map che associa l'indice al nome dei nodi. La funzione `stampaGrafo` usa gli oggetti creati per stampare uno schema del grafo.
+* <b>Output.</b> Niente. La funzione `letturaFile` che contiene produce tre oggetti per rappresentare un grafo in C++: `G`, vettore di vettori di coppie int,double (ogni elemento di G è la lista di adiacenza, fatta da coppie nodo-peso dell'arco); `vettore`, un vettore di stringhe che contiene i nomi dei nodi; `id`, una unordered map che associa l'indice al nome dei nodi; `terminali`, vettore di booleani che indica se ogni nodo è terminale o meno; `potenziali`, vettore di double che indica il potenziale di ogni nodo (sensato solo per i terminali, per ora). La funzione `stampaGrafo` usa gli oggetti creati per stampare uno schema del grafo (forma di overloading: dove non specificato, stampa il grafo globale che sta venendo semplificato, altrimenti stampa cosa gli viene mandato in ingresso).
 * <b>Condizioni da verificare.</b> 
 * <b>Strutture dati e costo atteso.</b> 
 * <b>Test.</b> 
 
+#### SemplificazioneFoglie.cpp
+* <b>Input.</b> Nome di un file CSV organizzato nella maniera proposta nell'assegnamento: prima riga con descrizione, altre righe con `x1:y1:z1,x2:y2:z2,peso`
+* <b>Output.</b> Grafo ridotto eliminando le foglie non terminali (quindi oggetto G delle liste di adiacen), più analisi dei tempi di due strategie: scansioni ripetute e aggiornamento dei gradi.
+* <b>Condizioni da verificare.</b> 
+* <b>Strutture dati e costo atteso.</b> 
+* <b>Test.</b>
+
 #### SemplificazioneCombinatoria.cpp
-* <b>Input.</b> nome di un file CSV organizzato nella maniera proposta nell'assegnamento: prima riga con descrizione, altre righe con `x1:y1:z1,x2:y2:z2,peso`
+* <b>Input.</b> Nome di un file CSV organizzato nella maniera proposta nell'assegnamento: prima riga con descrizione, altre righe con `x1:y1:z1,x2:y2:z2,peso`
 * <b>Output.</b> 
 * <b>Condizioni da verificare.</b> 
 * <b>Strutture dati e costo atteso.</b> 
-* <b>Test.</b> 
+* <b>Test.</b>  
 
 #### template
 * <b>Input.</b> 

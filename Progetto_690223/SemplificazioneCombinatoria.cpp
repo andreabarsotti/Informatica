@@ -100,7 +100,6 @@ void eliminaCiclo(){ //elimina il ciclo trovato
             first = false;
         }
         else{
-            cout << *index << endl;
             /*cout << endl << endl << "--- Breakpoint 1 ------------------ " << endl;
             cout << "index: " << *index << endl;
             for (int i=0; i<ciclo.size(); i++){
